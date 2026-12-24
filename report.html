@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>InsightFlow · 产品洞察报告</title>
+<style>@page{size:A4;margin:16mm 17mm}
+body{margin:auto;padding:28px;max-width:840px;font:15px/1.85 "Microsoft YaHei",sans-serif;color:#203748}
+h1{font-size:26px}h2{border-top:1px solid #b6cbc8;padding-top:12px;font-size:19px;color:#10665e}
+p{margin:10px 0}a{color:#146779}small{color:#47726e;letter-spacing:1px}
+@media print{body{font-size:10.3pt;padding:0;line-height:1.68}h1{font-size:18pt}h2{font-size:13pt;margin:13px 0 6px;padding-top:6px}p{margin:6px 0}a{text-decoration:none}.next{break-before:page}}
+</style></head><body><small>INSIGHTFLOW　/　产品决策研究</small>
+<h1>InsightFlow｜AI 产品反馈洞察与改进建议</h1>
+<p>2026 年 12 月 24 日　公开反馈数据集 v1.0 · 需求池 V4</p>
+<h2>决策摘要</h2>
+<p>建议先复现协作事件丢失，安排 SDK 检索一致性验证，并把 PDF 后缀兼容纳入导入回归。三项分别对应可靠性、接口契约和低成本绕行。尚未估算研发投入，以下为验证顺序建议，不代表已排期。</p>
+<h2>样本与分类</h2>
+<p>350 条 GitHub 公开工单中，80 条独立留出未参与分析。270 条可用工单包含 Dify 120 条、RAGFlow 74 条、FastGPT 76 条。20 条开发工单复用 V2 预测。批量 250 条中 238 条直接通过、1 条同文复用、11 条待复核。历史演示和试标样本另存。</p>
+<p>259 条有分类的工单中，模型判断功能缺陷 202 条、新增需求 35 条、使用咨询 17 条、优化 3 条、文档问题 2 条。知识库与文档解析 57 条、API 与第三方集成 40 条、工作流 32 条。建议下一轮按这三个模块分层复核，避免只检查短文本或高频问题。</p>
+<p>情绪推断中性 250 条、无法判断 5 条、负向 3 条、正向 1 条。技术工单通常以描述故障为主，不能由此推断用户满意度。</p>
+<h2>需求优先级</h2>
+<p>266 项需求中，43 项推断为 S1，156 项为 S2，7 项为 S3，60 项影响未知。五维完整度从 802/1330 提升至 1004/1330（75.5%）。266 项研发投入均未知。保留三组频次至少为二的需求，涵盖协作事件、技能上传与提示压缩。</p>
+<p>频次、影响、证据、新近性和投入便利度权重依次为 25、30、20、15、10。去重频次取对数，时间半衰期 180 天。未知项不计权，仅在同维度内排名。以下三个案例的影响为原有 Codex 推断，V2 另有独立记录。案例按产品各选一个可追溯问题，不代表各产品最高分。</p>
+<h2>各产品优先核查项</h2>
+<p>在影响已知的 206 项中分别取各产品暂估分最高的一项。共同风险是界面或接口显示成功，实际执行结果却可能偏离用户意图。以下是待复现的工单主张。</p>
+<p>Dify <a href="https://github.com/langgenius/dify/issues/48907">工单 48907</a> · 62.22 分。建议检查重定向未跟随后 SDK 是否误报清理成功，并以资源是否实际消失为验收依据。</p>
+<p>RAGFlow <a href="https://github.com/infiniflow/ragflow/issues/22762">工单 22762</a> · 60.77 分。对照用户配置的查询结果和全量同步清单，检查分页限制是否丢失。</p>
+<p>FastGPT <a href="https://github.com/labring/FastGPT/issues/8330">工单 8330</a> · 59.93 分。工具调用参数被截断时，验证系统能否阻止不完整请求，并向用户说明失败。</p>
+<div class="next"><small>INSIGHTFLOW　/　产品改进与验收</small></div>
+<h2>Dify｜协作事件在重连期间丢失</h2>
+<p>事实　<a href="https://github.com/langgenius/dify/issues/39423">工单 39423</a> 描述监听器空闲超时，<a href="https://github.com/langgenius/dify/issues/39812">工单 39812</a> 提到 “events sent during the reconnection window get dropped”。</p>
+<p>判断　协作方可能看见过期的工作流。两条去重反馈，S1，暂估 60.00 分，组内第 7。将频次权重分别下调、上调 20%，名次为第 11、第 4。先查事件缺口，比直接认定同一根因更可靠。</p>
+<p>建议与验收　在双客户端注入空闲超时和网络中断，分别验证心跳、断线续传与重复事件去重。恢复后双方最终版本应一致，重放不得重复修改。观察重连耗时、事件序号缺口和最终状态差异。</p>
+<h2>RAGFlow｜父子分块的返回契约</h2>
+<p>事实　<a href="https://github.com/infiniflow/ragflow/issues/12783">工单 12783</a> 提到 “I only get child trunks (instead of parent chunks)”。用户在 SDK 中得到的上下文与网页预期不同。</p>
+<p>判断　上下文不完整可能影响下游回答。单条、S2、暂估 40.40 分，组内第 196。先核实 SDK 版本、参数默认值与服务端选项，避免把召回问题与返回结构混为一谈。</p>
+<p>建议与验收　固定语料、查询、阈值和版本，对照网页与 SDK。启用父块模式时校验父块标识及正文，关闭时保留子块结果。观察同配置返回一致率与父块缺失率。</p>
+<h2>FastGPT｜上传后缀兼容</h2>
+<p>事实　<a href="https://github.com/labring/FastGPT/issues/6996">工单 6996</a> 指出“上传 123.PDF格式，流程无法解析文件内容，改成123.pdf就可以了”。</p>
+<p>判断　改名可以绕行，但批量上传时需要额外操作。单条、S2、暂估 43.23 分，组内第 144。建议纳入解析入口回归，投入待研发确认。</p>
+<p>建议与验收　规范化扩展名后继续校验文件内容。相同 PDF 使用大小写混合后缀应得到一致的解析结果，伪装文件应拒绝并说明原因。观察各后缀解析失败率和改名重传率。</p>
+<h2>后续验证与限制</h2>
+<p>优先核查 11 条分类失败和 13 条模型建议复核的反馈。定额样本不代表市场份额、覆盖人数或投诉率。关闭状态不能证明已解决。产品指标均为验证建议，需采集改动前基线。独立人工参考尚未形成，不报告分类准确率。</p></body></html>
