@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="local-token" content="__TOKEN__"><title>InsightFlow · 产品分析</title>
+<link rel="stylesheet" href="/annotate.css"><link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script></head>
+<body data-screen="__SCREEN__"><!--MODE--><!--NAV-->
+<main class="dashboard">
+<div class="pagehead"><div><h1 id="title">产品分析</h1><small id="scope"></small></div><div id="actions" class="actions"></div></div>
+<form id="filters">
+<label>产品<select id="product" aria-label="产品"></select></label>
+<label>开始日期<input type="date" id="start"></label><label>结束日期<input type="date" id="end"></label>
+<label>语言<select id="language"></select></label><label>分类状态<select id="source"></select></label>
+<button type="button" id="reset">重置</button>
+</form>
+<div id="message" role="status"></div>
+<div id="content" aria-live="polite">正在汇总当前快照…</div>
+<p class="footnote">本地公开工单 · 定额抽样不代表市场份额或实际投诉量。关闭工单不等于问题解决。独立盲标前请勿查阅相关推断。</p>
+</main>
+<dialog id="drill"><div class="bar"><h2 id="label"></h2><button id="close">关闭</button></div><div id="records"></div></dialog>
+</body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="local-token" content="__TOKEN__"><title>模型实验 | InsightFlow</title>
+<link rel="stylesheet" href="/annotate.css"><style>
+.box{padding:20px}.box p{margin:8px 0}.config{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
+input[type=checkbox]{width:auto;accent-color:#116557}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:290px;overflow:auto;font:14px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;background:#f6f8fa;padding:12px}
+dialog{width:min(990px,96%)}.tableArea{max-height:60vh}.tableArea td{padding:10px 14px}.wide td{white-space:normal;min-width:86px}.wide td:nth-child(2){min-width:210px}
+#err{color:#913512}#dialogBody label{margin:8px 0}.box .bar{margin:10px 0}.roster td:last-child,.roster th:last-child{position:sticky;right:0;background:white}.roster th:last-child{background:#f7f9fa;z-index:2}.roster td:last-child{box-shadow:-1px 0 #e9eef0}#scores details{padding:10px 0}#scores h3{margin-top:14px}.info{overflow-wrap:anywhere}#dialogBody .actions{position:sticky;bottom:0;background:white;padding:10px 0}
+@media(max-width:650px){
+.roster{max-height:65vh}.roster thead{display:none}.roster tbody,.roster table{display:block}
+.roster tr{display:grid;grid-template-columns:1fr 1fr auto;padding:10px;gap:6px;border-bottom:1px solid var(--line);align-items:center}
+.roster tr td{padding:0;border:0;font-size:13px}.roster td:first-child{font-weight:bold}
+.roster td:nth-child(3):before{content:"人工 · "}.roster td:nth-child(4):before{content:"辅助 · "}
+.roster td:last-child{position:static;box-shadow:none}.roster button{padding:3px;font-size:13px}
+#dialogBody{padding:12px}dialog .bar{padding:12px}#title{font-size:15px}
+.box{padding:12px}.tabs{gap:12px}header .bar{gap:7px}.logo{font-size:16px}}
+</style><script src="/lab.js" defer></script></head><body>
+<!--MODE-->
+<!--NAV-->
+<main class="dashboard"><div class="bar"><h1>模型实验</h1><span class="tag good" id="mode"></span></div>
+<div class="muted">配对实验限开发组　批量分类排除全部评测候选　<span id="spec"></span></div>
+<div id="stats"></div><div class="panel"><div class="tabs"><button id="assist">辅助标注</button><button id="experiments">运行实验</button><button id="results">指标与差异</button></div><div id="area"></div></div></main>
+<dialog id="dialog"><div class="bar"><h2 id="title"></h2><button id="close">关闭</button></div><div id="dialogBody"></div></dialog>
+<div id="toast" hidden role="alert"></div></body></html>

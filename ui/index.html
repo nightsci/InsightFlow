@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="local-token" content="__TOKEN__">
+<title>InsightFlow v1.0 · 反馈分析工作台</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/manage.css"><script defer src="/manage.js"></script><script defer src="/ui.js"></script>
+</head>
+<body>
+<!--MODE-->
+<!--NAV--><div class="subnav"><nav id="nav"><button>数据管理</button><button>反馈标注</button><button>SQL 分析</button><button>评测对照</button><button>需求决策</button></nav><div class="actions"><input id="file" type="file" accept=".csv" hidden><button id="imports" class="plain">恢复标注</button><a class="btn" href="/export.csv">导出标注 CSV</a></div></div>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<main class="wrap" id="main">正在读取本地样本…</main>
+<footer class="wrap"><span>InsightFlow　/　本地版 v1.0</span><span>内置样本来自 Dify 公开反馈 · 业务反馈仅保存在本机</span></footer>
+<div role="status" id="toast" hidden></div>
+</body></html>

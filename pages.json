@@ -1,0 +1,14 @@
+{
+  "branch": "gh-pages",
+  "path": "/",
+  "files": {
+    "index.html": "81760995ee5f9ba643eb9eb9a4357961b057cfba06623fb4efceca6d7ba75cbc",
+    "style.css": "2ae74264d5c028bb14e0a97af8e0eb9729b94d912f28767a4a509ab00a39d71e",
+    "data.js": "4b10cb671d47ba09b2b0cafd3469ae5f85e5d0616fc607711ea1314f1b90c2f8",
+    "demo.js": "193129ddd1a96c5f0683ad4ed10a8f893fdeaee85e3128b3a3213a9d7eb96ef8",
+    "report.html": "44672a0c18fa806512c8485c5e5506818fa31556d31ed970dd2ba5e50c7e275b",
+    "report.pdf": "1af1b3f6f9a6f93e8fc4e38b71b423001b3acc04608567c854f67fce08d91958",
+    "report.md": "1c603d556cee4328e6928c83f21269914d8668cfe032f5fb71c4446c82ba6e1a",
+    ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  }
+}

@@ -1,0 +1,137 @@
+/* 数据管理以宽表为主，原有标注与决策区域保留原宽度。 */
+body{background:#f4f6f8;color:#192d35;font-size:14px}
+header .wrap,.management.wrap,footer.wrap{max-width:1512px;width:94%;padding-left:0;padding-right:0}
+header .top{min-height:62px}
+nav button{padding:19px 0 16px}
+header nav button+button{margin-left:30px}
+header .brand{font-size:21px;letter-spacing:-.5px}
+header .actions button,header .actions a{font-size:13px}
+header .actions a{padding:6px 11px}
+button,select,input,textarea,a.btn,.primary,.primary:hover{border-radius:5px}
+.management{padding-top:24px!important}
+.management .intro{margin-bottom:17px}
+.management h1{font-size:24px;letter-spacing:0}
+.management button,.management input,.management select,dialog button,dialog select{font-size:13px}
+.management .primary,dialog .primary,.management .primary:hover,dialog .primary:hover{padding:7px 15px}
+.metrics,.dataPanel{background:#fff;border:1px solid #dce3e7;border-radius:7px}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr) 1.32fr;margin-bottom:19px;padding:19px 0}
+.metrics>div{padding:0 24px;border-right:1px solid #e4e9ec;min-width:0}
+.metrics>div:last-child{border:0}
+.metrics strong{display:block;font:600 26px/1.15 "Segoe UI",sans-serif;margin-top:6px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.metrics>div:nth-child(2) strong,.textLink,.current{color:var(--green)}
+.metrics:not(.compact)>div:last-child strong{font-size:16px;line-height:30px;letter-spacing:0}
+.metrics small,.meta,.tabs small,.pager,.management th{color:#5b6b76}
+.dataPanel{overflow:hidden}
+.tabs,.pager,.dialogFoot,.dialogHead,.daterange,.steps,.sheetName,#filters{display:flex;align-items:center}
+.tabs{gap:27px;border-bottom:1px solid #e3e8eb;padding:0 21px}
+.tabs button,.textLink,.cellText{border:0;border-radius:0;background:none;padding:0;display:block;text-align:left}
+.tabs button{font-size:15px;padding:14px 0 12px;border-bottom:3px solid transparent}
+.tabs button.active{border-color:var(--green);font-weight:600;color:var(--green)}
+.tabs small{margin-left:auto;font-size:12px}
+#filters{padding:16px 20px;gap:9px;flex-wrap:wrap}
+#filters input,#filters select,.pager select,dialog select{font:inherit;font-size:13px;background:white;padding:6px 9px;min-height:35px;border:1px solid #d5dce1;color:inherit;min-width:0}
+#filters input[name=q]{flex:1 1 190px;min-width:165px}
+#filters select{width:auto;max-width:145px;flex:0 1 114px}
+.daterange{gap:7px;font-size:12px;color:#61707b}
+#filters input[type=date]{color:var(--ink);width:132px}
+#filters button,.pager button{padding:6px 14px}
+.management table,dialog table{font-size:13px;margin:0}
+.management th,dialog th{background:#f5f7f9;border-top:1px solid #e6ebef;font-weight:600}
+.management td,.management th,dialog td,dialog th{padding:12px 13px;border-color:#e8ecef;vertical-align:middle}
+.management td:first-child,.management th:first-child{padding-left:21px}
+.gridList table{table-layout:fixed;min-width:970px}
+.gridList th:first-child{width:12%}.gridList th:nth-child(2){width:10%}.gridList th:nth-child(3){width:119px}
+.gridList th:nth-child(5){width:85px}.gridList th:nth-child(6){width:103px}.gridList th:nth-child(7){width:91px}.gridList th:last-child{width:78px}
+.clipped,.cellText{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cellText:hover,.textLink:hover{text-decoration:underline}
+.dataset,.flag{padding:3px 7px;background:#eef2f5;border-radius:4px;color:#475963;font-size:12px;white-space:nowrap}
+.biz{background:#e7f4ee;color:#19624e}
+.flag{background:#fff3da;color:#965b12;margin-right:6px}
+.stateDot:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#d89a34;margin:0 7px 2px 0}
+.checked:before{background:#1e8664}
+.pager{border-top:1px solid #e5e9eb;justify-content:flex-end;gap:14px;font-size:13px;padding:13px 19px}
+.pager select{width:auto}.pager span{margin-right:auto}
+.empty{text-align:center;padding:60px 14px;color:var(--muted)}
+.history{padding:20px}
+.history section{max-width:640px;margin:25px 0 12px}
+.history h3,dialog h3{margin:14px 0 10px}
+.history h3:first-child{margin-top:0}
+.history table{min-width:960px}
+.history td:nth-child(2){max-width:290px}
+dialog{width:min(680px,95vw);max-width:none;max-height:92vh;border:1px solid var(--line);padding:0;border-radius:9px;color:inherit}
+dialog.wide{width:min(1150px,95vw)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#132a354d}
+.dialogHead,.dialogFoot{padding:14px 22px;gap:12px;flex-shrink:0}
+.dialogHead{justify-content:space-between;border-bottom:1px solid var(--line)}
+.dialogHead button{font:23px/1 sans-serif;padding:5px;border:0;color:#62717b}
+.dialogBody{overflow:auto;padding:20px 23px;overflow-wrap:anywhere}
+.dialogFoot{justify-content:flex-end;border-top:1px solid var(--line);flex-wrap:wrap}
+.dialogFoot #cancelImport{margin-right:auto}
+.steps{margin-bottom:17px;gap:25px;color:#657583}
+.steps .current{font-weight:650}
+.uploadArea{background:#f6faf8;border:1px dashed #9db9b0;padding:24px;margin-bottom:16px;text-align:center}
+.uploadArea input{display:block;max-width:100%;margin:15px auto;font:inherit}
+.uploadArea input::file-selector-button{background:var(--green);color:white;border:none;border-radius:4px;cursor:pointer;padding:8px 16px;margin-right:12px}
+.meta,.summaryLine{font-size:13px;line-height:1.75;margin:8px 0}
+.warning{background:#fff4de;color:#8c5015;font-size:13px;padding:9px 13px;margin:12px 0}
+.mapping,.qualityGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:16px 0}
+.mapping label{margin:0;font-size:13px}
+.mapping select,.sheetName select{font-weight:400;width:100%;margin-top:4px}
+.sheetName{gap:8px;white-space:nowrap}.sheetName select{width:180px}
+.compact{grid-template-columns:repeat(6,minmax(0,1fr));margin:12px 0;padding:12px 0}
+.compact strong{font-size:21px}.compact>div{padding:0 14px}
+.fullText,.snippet{white-space:pre-wrap;overflow-wrap:anywhere}
+.fullText{background:#f5f8fa;padding:14px;margin:15px 0;max-height:36vh;overflow:auto}
+.snippet{max-height:92px;overflow:auto;min-width:200px}
+.previewTable .scroll{max-height:36vh}
+.previewTable th{position:sticky;top:0}
+.previewTable td:last-child{min-width:160px}.previewTable small{display:block;font-size:12px}
+dialog table td{vertical-align:top}
+dialog .scroll{max-height:42vh}
+.qualityGrid section{min-width:0}
+.qualityGrid section:last-child{grid-column:1/-1}
+.dist{display:grid;grid-template-columns:minmax(100px,1.3fr) minmax(50px,1fr) 115px;gap:12px;align-items:center;margin:9px 0;font-size:13px}
+.dist i{height:6px;background:#edf1f3}.dist i b{display:block;height:100%;background:#26806c}
+.dist span:last-child{text-align:right}
+.quote{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:1220px){#filters select{flex-basis:99px}#filters{gap:6px;padding:12px}header nav button+button{margin-left:17px}.metrics>div{padding:0 13px}}
+@media(max-width:1000px){header .top{flex-wrap:wrap;padding-top:11px}header nav{order:3;width:100%;justify-content:space-between}nav button{padding:9px 0}header nav button+button{margin:0}.metrics{grid-template-columns:repeat(3,1fr);row-gap:16px}.metrics>div:nth-child(3){border:0}.tabs small{display:none}.qualityGrid{grid-template-columns:1fr}#filters select{flex:1 1 110px;max-width:none}}
+@media(max-width:650px){header nav button{font-size:12px}header .brand{font-size:16px}header .actions button,header .actions a{font-size:11px}header .actions a{padding:5px}.management h1{font-size:20px}.management .intro{gap:4px}.intro button,.management .primary{padding:6px 9px}.management .intro .row{gap:6px}.metrics>div{padding:0 9px}.metrics strong{font-size:20px}.metrics:not(.compact)>div:last-child strong{font-size:12px;line-height:1.4}.metrics small{font-size:11px}#filters input[name=q],.daterange{flex-basis:100%}#filters select{flex:1 1 40%}.daterange input{flex:1}.pager{flex-wrap:wrap;gap:7px;padding:10px}.pager button{padding:5px 7px}.mapping{grid-template-columns:1fr}.dialogHead,.dialogBody,.dialogFoot{padding:12px}.steps{gap:10px;font-size:12px}.dist{gap:6px;grid-template-columns:minmax(70px,1fr) 50px 110px}.dialogFoot button{padding:7px}.tabs{padding:0 12px;gap:17px}}
+
+.previewTable table{min-width:1000px}
+.previewTable td,.previewTable th{padding:10px 8px}
+.previewTable td:nth-child(3),.previewTable td:nth-child(6),.previewTable td:nth-child(7){min-width:80px}
+.previewTable td:nth-child(5){min-width:107px}
+.previewTable td:last-child{width:24%}
+.previewTable td:nth-child(4){width:25%}
+@media(max-width:650px){
+ .gridList table,.gridList tbody{display:block;min-width:0}
+ .gridList thead{display:none}
+ .gridList tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:13px 14px;border-top:1px solid #e5e9eb}
+ .gridList tr td,.gridList tr td:first-child{border:none;padding:0;min-width:0}
+ .gridList td:nth-child(4){grid-column:1/-1;grid-row:2}
+ .gridList td:nth-child(2),.gridList td:nth-child(3){color:#62717b;font-size:12px;text-align:right}
+ .gridList td:nth-child(7){display:none}
+ .gridList td:last-child button{margin-left:auto}
+ .gridList .cellText{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+ .gridList td:nth-child(6){text-align:center}
+}
+
+.sandbox{background:#fbf1d8;color:#704714;text-align:center;font-size:12px;padding:4px 10px}
+
+.publicFilters{display:contents}
+.publicMeta{background:#f4f7f8;border-left:3px solid #2e7967;color:#45606a;padding:9px 14px;margin:14px 0;font-size:12px}
+#filters .publicFilters select:last-child{max-width:220px}
+.gridList th:nth-child(5){width:106px}
+@media(min-width:1001px){
+ #filters{display:grid;grid-template-columns:2.1fr repeat(3,minmax(100px,1fr)) 1.2fr 135px 63px 63px}
+ #filters select,#filters input[name=q],#filters .publicFilters select:last-child{width:100%;max-width:none;min-width:0}
+ #filters .daterange{grid-column:6/9}
+ #filters .daterange input{flex:1;min-width:0}
+ #filters .publicFilters select:last-child{grid-column:5/7}
+ #filters .publicFilters select:first-child{grid-column:1/2}
+}
+@media(max-width:650px){.tabs{gap:13px}.tabs button{font-size:13px}.history .row{gap:6px}.history{padding:12px}}
+
+header .top{flex-wrap:wrap}header .actions{flex-wrap:wrap}header .actions .primary{color:white;background:#126755}

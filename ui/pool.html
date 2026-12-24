@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="local-token" content="__TOKEN__"><title>需求决策 · InsightFlow v1.0</title>
+<link rel="stylesheet" href="/annotate.css"><link rel="stylesheet" href="/pool.css"><script src="/pool.js" defer></script></head><body>
+<!--MODE-->
+<!--NAV-->
+<main class="dashboard">
+<div class="bar"><div><h1>需求决策 <span class="tag good" id="badge"></span></h1><small id="asof"></small></div>
+<div class="actions"><button id="history">决策与版本</button><button id="cluster">调整聚类</button><button id="tune" class="primary">评分权重</button></div></div>
+<p id="notice"></p><div id="stats" class="metrics"></div>
+<div class="bar filters">
+<input type="search" id="search" placeholder="搜索需求、痛点或原工单号" aria-label="搜索需求">
+<select id="product" aria-label="产品"></select><select id="module" aria-label="模块"></select>
+<select id="status" aria-label="状态"></select><select id="impact" aria-label="影响"></select>
+<select id="gap" aria-label="待补信息"><option value="">全部信息状态</option><option value="impact">缺影响等级</option><option value="ease">缺投入估计</option><option value="both">影响和投入都缺</option><option value="quote">缺原文证据</option><option value="full">评分项齐全</option></select>
+<select id="completeness" aria-label="维度完整度"><option value="">全部完整度</option><option value="60">60% · 三项</option><option value="80">80% · 四项</option><option value="100">100% · 五项</option></select>
+<button id="reset">重置筛选</button></div>
+<div id="active"></div>
+<section class="panels">
+<div class="panel"><h2>样本高频问题</h2><small>按去重频次 · 至少两条</small><div id="top"></div></div>
+<div class="panel"><h2>高影响需求 <button id="high" class="link">筛选全部</button></h2><small>S0 / S1 · 需核实影响依据</small><div id="critical"></div></div>
+<div class="panel"><h2>优先级矩阵</h2><small>影响 × 去重频次 · 点击格内数量筛选</small><div id="matrix"></div></div>
+</section>
+<section class="panel">
+<div class="bar poolhead"><h2>需求池 <small id="amount"></small></h2><div class="actions">
+<select id="sort" aria-label="排序"><option value="rank">同维度分组排名</option><option value="freq">去重频次优先</option><option value="day">最近反馈优先</option><option value="count">关联工单优先</option></select>
+<button id="merge" disabled>合并所选</button><button id="export">导出 CSV</button></div></div>
+<div id="list"></div><div class="bar foot"><small>仅同维度内排名 · 维度齐全不代表人工确认 · 暂估分不用于直接排期</small><div class="actions"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div></div>
+</section>
+<p class="muted end">定额抽样，频次不代表用户覆盖率、投诉率或市场规模。模块与影响仅作初筛，独立盲标前请勿查阅对应需求。中英文仅按词面及少量术语匹配，跨语言相似问题可能漏检。</p></main>
+<dialog id="dialog"><div class="bar dialoghead"><h2 id="heading"></h2><button id="close">关闭</button></div><div id="body"></div><p id="err" role="alert"></p></dialog>
+<div id="toast" role="alert" hidden></div></body></html>
