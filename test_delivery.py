@@ -43,6 +43,32 @@ class Release(unittest.TestCase):
         for s in ["增长20%","提升三成","<script>","https://example.org"]:
             self.assertFalse(validation.valid(dict(interpretation="测试",suggestion=s)))
 
+    def test_report_budget_and_scope(self):
+        rows={1:dict(product="Dify",kind="使用咨询",module="数据管理",severity="信息不足")}
+        notes={"interpretation":"导入流程值得核查","suggestion":"复查字段映射"}
+        reply={"choices":[dict(message={"content":json.dumps(notes)},finish_reason="stop")]}
+        with tempfile.TemporaryDirectory() as folder, patch.object(validation,"CACHE",Path(folder)/"base.json"), \
+                patch.object(lab,"live",return_value=True), patch.dict("os.environ",DEEPSEEK_API_KEY="fixture"), \
+                patch.object(validation.model,"completion",return_value=reply) as call:
+            data=validation.facts(rows)
+            with patch.object(validation.pf,"reserve",return_value=.11):
+                validation.generate(data,scoped=True)
+            call.assert_not_called()
+            validation.generate(data,scoped=True)
+            validation.generate(data,scoped=True)
+            self.assertEqual(call.call_count,1)
+            self.assertEqual(validation.lookup(rows),notes)
+            self.assertIsNone(validation.lookup({}))
+            self.assertFalse(validation.CACHE.exists())
+
+    def test_release_fingerprints(self):
+        import hashlib
+        import deploy_pages
+        config=json.loads(Path("pages.json").read_text("utf8"))
+        self.assertEqual(set(config["files"]),deploy_pages.SITE)
+        for name,digest in config["files"].items():
+            self.assertEqual(hashlib.sha256(Path("demo",name).read_bytes()).hexdigest(),digest)
+
     def test_holdout_gate(self):
         with tempfile.TemporaryDirectory() as folder,core.connect(Path(folder)/"test") as db:
             core.initialize(db)

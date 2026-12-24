@@ -39,24 +39,40 @@ def valid(v):
         for s in v.values()))
 
 
-def lookup(rows):
+def report_path(req):
+    """保留原实验账本，后续按事实与提示指纹各保存一次。"""
+    key=lab.request_hash(req)
     try:
-        x=json.loads(CACHE.read_text("utf8"))
-        if x["fingerprint"]==lab.request_hash(body(facts(rows))) and valid(x["notes"]):
+        if json.loads(CACHE.read_text("utf8"))["fingerprint"]==key:
+            return CACHE
+    except FileNotFoundError:
+        pass
+    except (OSError,ValueError,KeyError,TypeError):
+        return CACHE  # 损坏时停止请求，先人工核账
+    return CACHE.parent/"reports"/(key+".json")
+
+
+def lookup(rows):
+    req=body(facts(rows))
+    try:
+        x=json.loads(report_path(req).read_text("utf8"))
+        if x["fingerprint"]==lab.request_hash(req) and valid(x["notes"]):
             return x["notes"]
     except (OSError,KeyError,TypeError,ValueError):
         pass
 
 
-def generate(data):
+def generate(data,*,scoped=False):
     req=body(data)
+    path=report_path(req) if scoped else CACHE
     prices=lab.PRICES[req["model"]]
     cap=pf.reserve(req,prices)
     if cap>.10 or not lab.live():
         return
     x={"fingerprint":lab.request_hash(req),"reserved":cap,"notes":None}
     try:
-        with CACHE.open("x",encoding="utf8") as f:
+        path.parent.mkdir(exist_ok=True,parents=True)
+        with path.open("x",encoding="utf8") as f:
             json.dump(x,f)
     except FileExistsError:
         return
@@ -69,7 +85,7 @@ def generate(data):
             x["notes"]=v
     except (OSError,ValueError,KeyError,IndexError,AttributeError,TypeError):
         print("未生成合规的辅助分析，保留本地模板。")
-    CACHE.write_text(a.encode(x),encoding="utf8")
+    path.write_text(a.encode(x),encoding="utf8")
 
 
 def main():

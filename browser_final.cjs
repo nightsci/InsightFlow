@@ -33,7 +33,7 @@ async function run(){
  await p.fill("#query","xyznotfound");await has("#view","未找到");await click("#clear");
  for(let n=2;n<6;n++){await click("nav button:nth-child("+(n+1)+")");await wait("article")}
  await click("a[href='report.html']");await has("h1","改进建议");
- await p.pdf({path:"demo/report.pdf",format:"A4",printBackground:true,preferCSSPageSize:true});
+ await p.pdf({path:path.join(out,"验收打印.pdf"),format:"A4",printBackground:true,preferCSSPageSize:true});
  await p.goto(demo+"/");await click("nav button:last-child");
  for(const s of ["report.pdf","report.md"]){const dl=p.waitForEvent("download");await click("a[href='"+s+"']");assert.equal((await dl).suggestedFilename(),s)}
  await p.setViewportSize({width:390,height:844});
